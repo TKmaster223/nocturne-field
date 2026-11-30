@@ -1,0 +1,489 @@
+/* Nocturne Field — celestial timers and optics reference. */
+
+.timers-view,
+.optics-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Apophis feature */
+
+.apophis-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: 22px;
+  align-items: center;
+  padding: 26px 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(760px 380px at 88% 40%, rgba(214, 245, 155, 0.07), transparent 66%),
+    var(--panel);
+}
+
+.apophis-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.event-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.19em;
+}
+
+.apophis-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+.apophis-copy h2 em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.apophis-copy > p {
+  max-width: 480px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.feature-countdown {
+  display: flex;
+  gap: 10px;
+  margin: 5px 0;
+}
+
+.feature-countdown > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 66px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.feature-countdown strong {
+  font-family: var(--font-mono);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.feature-countdown span {
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.15em;
+}
+
+.feature-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.feature-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+  font-size: 11.5px;
+}
+
+.feature-meta svg {
+  color: var(--accent);
+}
+
+.apophis-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.orbit-art {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  color: var(--text);
+}
+
+.orbit-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.orbit-caption span {
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+}
+
+.orbit-caption strong {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Event list */
+
+.event-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.event-toolbar h2 {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.event-toolbar > div:first-child span {
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.filter-tabs,
+.timezone-switch,
+.optics-tabs {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.filter-tabs button,
+.timezone-switch button,
+.optics-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.filter-tabs button.active,
+.timezone-switch button.active,
+.optics-tabs button.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.event-card:hover {
+  border-color: rgba(214, 245, 155, 0.2);
+  transform: translateY(-2px);
+}
+
+.event-card-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.event-card-top .icon-button {
+  margin-left: auto;
+}
+
+.event-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--accent);
+}
+
+.event-icon.is-lunar {
+  color: #b9c9e8;
+}
+
+.event-icon.is-solar {
+  color: var(--warning);
+}
+
+.event-card h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.event-date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.event-date svg {
+  color: var(--accent);
+}
+
+.event-date small {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--text-dim);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.event-countdown {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 11px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.015);
+  color: var(--text-dim);
+  font-size: 10.5px;
+}
+
+.event-countdown svg {
+  margin-right: 3px;
+  color: var(--accent);
+}
+
+.event-countdown strong {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.event-visibility {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.event-visibility svg {
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+
+.event-duration {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.event-notes {
+  margin-top: 3px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 9px;
+}
+
+.event-notes summary {
+  cursor: pointer;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.event-notes summary:hover {
+  color: var(--accent);
+}
+
+.event-notes p {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.event-notes small {
+  display: block;
+  margin-top: 7px;
+  color: var(--text-dim);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Optics reference */
+
+.optics-tabs {
+  align-self: flex-start;
+}
+
+.optics-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 17px;
+}
+
+.optics-intro {
+  max-width: 720px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.checklist-item {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.014);
+  overflow: hidden;
+}
+
+.checklist-item.is-open {
+  border-color: rgba(214, 245, 155, 0.18);
+}
+
+.checklist-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 15px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.checklist-index {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.checklist-title {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.checklist-title strong {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.checklist-title small {
+  color: var(--text-dim);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.checklist-head svg {
+  flex-shrink: 0;
+  color: var(--text-dim);
+  transition: transform 180ms ease;
+}
+
+.checklist-head svg.is-open {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.checklist-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 0 15px 14px 44px;
+}
+
+.checklist-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.checklist-steps svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+@media (max-width: 980px) {
+  .apophis-feature {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px;
+  }
+
+  .feature-countdown {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 560px) {
+  .feature-countdown > div {
+    min-width: 58px;
+    padding: 8px 10px;
+  }
+
+  .feature-countdown strong {
+    font-size: 21px;
+  }
+
+  .event-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
