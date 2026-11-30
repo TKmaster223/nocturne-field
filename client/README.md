@@ -65,10 +65,13 @@ weak or metered connection:
 - Tap anywhere to probe it. The probe reads out the distance from the active
   site, an estimated Bortle class, a sky-adjusted NPF limit, and a starting
   ISO, and **one tap syncs it into the exposure console**.
-- Keyless providers by default: OpenStreetMap for the dark and terrain
-  surfaces, Esri ArcGIS for the satellite and hybrid surfaces. Hosted APIs
-  that need a key are handled with an explicit quota and authentication
-  banner rather than a broken tile.
+- Keyless providers by default: Esri ArcGIS Online supplies the dark canvas,
+  terrain, satellite, and hybrid surfaces, and the place-name overlay. No
+  account or API key is needed. The OpenStreetMap tile servers answer some
+  networks with a blank placeholder tile, and the hosted providers that do
+  return imagery require a key, so neither is used for the imagery.
+- Hosted APIs that need a key are handled with an explicit quota and
+  authentication banner rather than a broken tile.
 
 ### Timers — the celestial calendar
 
@@ -134,6 +137,15 @@ Then open the URL Vite prints, normally <http://localhost:5173>.
 | `npm run build` | produce a production bundle in `dist/` |
 | `npm run preview` | serve the production bundle locally |
 | `npm run lint` | run ESLint over the project |
+| `npm test` | run 45 arithmetic assertions over the exposure engine |
+| `npm run smoke` | drive the built app through every tab in headless Chrome |
+
+The smoke test needs a running server and a local Chrome install:
+
+```
+npm run dev -- --port 5190 --host 127.0.0.1
+npm run smoke -- http://127.0.0.1:5190
+```
 
 No environment variables are required. There is no `.env` file to copy and no
 key to obtain.
@@ -147,6 +159,10 @@ client/
 ├─ index.html                  Document shell and entry point
 ├─ public/
 │  └─ sw.js                    Offline service worker
+├─ scripts/
+│  ├─ check-math.mjs           45 arithmetic assertions over the engine
+│  ├─ smoke.mjs                Headless Chrome walkthrough of every tab
+│  └─ find-nan.mjs             Diagnostic scan for NaN SVG attributes
 └─ src/
    ├─ main.jsx                 React root
    ├─ App.jsx                  Application shell, navigation, top bar
@@ -203,8 +219,8 @@ Nocturne Field is built to work at a site with no signal.
 - No account, no server, no telemetry, no analytics.
 - Photographs are parsed in the browser and stored in the browser. Nothing is
   uploaded.
-- The only outbound requests are to Open-Meteo for weather, to the map tile
-  providers for imagery, and to the geolocation API on your device.
+- The only outbound requests are to Open-Meteo for weather, to Esri ArcGIS
+  Online for map imagery, and to the geolocation API on your device.
 - Location is requested only when you ask for it, and it can be typed in
   manually instead.
 
