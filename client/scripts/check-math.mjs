@@ -34,6 +34,12 @@ import {
   sunAltitude,
   trailRisk,
 } from '../src/lib/astronomy.js';
+import {
+  buildTelemetryCaption,
+  describeCamera,
+  extractExposureFields,
+  formatCoordinates,
+} from '../src/lib/exif.js';
 
 let checks = 0;
 function check(name, fn) {
@@ -359,6 +365,68 @@ check('shutter formatting uses fractions below half a second', () => {
 check('duration formatting gives hours and minutes', () => {
   assert.equal(formatDuration(90 * 60000), '1h 30m');
   assert.equal(formatDuration(0), '0h 00m');
+});
+
+/* ---- EXIF extraction ---- */
+
+check('exposure fields are pulled out of an EXIF object', () => {
+  const fields = extractExposureFields({
+    ExposureTime: 0.00625,
+    FNumber: 7.1,
+    ISO: 100,
+    FocalLength: 135,
+    Make: 'Canon',
+    Model: 'Canon EOS 40D',
+  });
+  assert.equal(fields.shutter, 0.006);
+  assert.equal(fields.aperture, 7.1);
+  assert.equal(fields.iso, 100);
+  assert.equal(fields.focalLength, 135);
+  assert.equal(fields.make, 'Canon');
+  assert.equal(fields.camera, 'Canon EOS 40D');
+});
+
+check('an EXIF object without exposure data yields nothing', () => {
+  assert.deepEqual(extractExposureFields(null), {});
+  assert.deepEqual(extractExposureFields({}), {});
+});
+
+check('the camera description does not repeat the maker name', () => {
+  assert.equal(describeCamera({ Make: 'Canon', Model: 'Canon EOS 40D' }), 'Canon EOS 40D');
+  assert.equal(describeCamera({ Make: 'Nikon', Model: 'D850' }), 'Nikon D850');
+  assert.equal(describeCamera({ Model: 'ILCE-7M4' }), 'ILCE-7M4');
+  assert.equal(describeCamera(null), 'Unknown camera');
+});
+
+check('a camera with a lens reads both', () => {
+  assert.equal(
+    describeCamera({ Make: 'Nikon', Model: 'D850', LensModel: 'Nikkor 24-70mm f/2.8E' }),
+    'Nikon D850 · Nikkor 24-70mm f/2.8E',
+  );
+});
+
+check('coordinates format with a hemisphere', () => {
+  assert.equal(formatCoordinates(28.2723, -16.6425), '28.27230° N, 16.64250° W');
+  assert.equal(formatCoordinates(-33.8688, 151.2093), '33.86880° S, 151.20930° E');
+  assert.equal(formatCoordinates(null, null), null);
+});
+
+check('the telemetry caption carries the exposure and the coordinates', () => {
+  const caption = buildTelemetryCaption({
+    title: 'Orion over the ridge',
+    shutter: 120,
+    aperture: 2.8,
+    iso: 800,
+    focalLength: 20,
+    lat: 28.2723,
+    lon: -16.6425,
+    notes: 'Thin high cloud',
+  });
+  assert.match(caption, /Orion over the ridge/);
+  assert.match(caption, /120s · ƒ\/2.8 · ISO 800 · 20mm/);
+  assert.match(caption, /28.27230° N, 16.64250° W/);
+  assert.match(caption, /Thin high cloud/);
+  assert.match(caption, /Captured with Nocturne Field/);
 });
 
 console.log(`All ${checks} arithmetic checks passed.`);

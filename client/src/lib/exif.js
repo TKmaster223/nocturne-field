@@ -5,7 +5,9 @@
  * device, and the untouched bytes are what get stored in the logbook.
  */
 
-import { gps, parse } from 'exifr';
+import exifr from 'exifr';
+
+const { gps, parse } = exifr;
 
 /**
  * Read exposure metadata and GPS from an image file.
@@ -59,7 +61,11 @@ export function describeCamera(metadata) {
   if (!metadata) return 'Unknown camera';
   const maker = metadata.Make ? String(metadata.Make).trim() : '';
   const model = metadata.Model ? String(metadata.Model).trim() : '';
-  const camera = [maker, model].filter(Boolean).join(' ');
+  // Many makers repeat their own name in the model string, so a model that
+  // already starts with the maker name is not prefixed with it again.
+  const camera = maker && model.toLowerCase().startsWith(maker.toLowerCase())
+    ? model
+    : [maker, model].filter(Boolean).join(' ');
   const lens = metadata.LensModel ? String(metadata.LensModel).trim() : '';
   if (camera && lens) return `${camera} · ${lens}`;
   return camera || lens || 'Unknown camera';

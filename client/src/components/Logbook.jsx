@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { actions, useStore } from '../lib/store.js';
 import CameraCapture from './CameraCapture.jsx';
-import { buildTelemetryCaption, describeCamera, formatCoordinates, readImageMetadata } from '../lib/exif.js';
+import { buildTelemetryCaption, describeCamera, extractExposureFields, formatCoordinates, readImageMetadata } from '../lib/exif.js';
 
 const TYPES = [
   { id: 'astro', label: 'Astrophotography', icon: Sparkles },
@@ -224,11 +224,9 @@ export default function Logbook({ onToast }) {
     if (!incoming.length) return;
     const parsed = await Promise.all(incoming.map(async (file) => {
       const { metadata, latitude, longitude } = await readImageMetadata(file);
-      const patch = {};
-      if (metadata?.ExposureTime != null) patch.shutter = Number(Number(metadata.ExposureTime).toFixed(3));
-      if (metadata?.FNumber != null) patch.aperture = metadata.FNumber;
-      if (metadata?.ISO != null) patch.iso = metadata.ISO;
-      if (metadata?.FocalLength != null) patch.focalLength = metadata.FocalLength;
+      // The exposure fields come from the shared extractor, so the logbook
+      // and any other consumer read the file the same way.
+      const patch = extractExposureFields(metadata);
       if (latitude != null && longitude != null) { patch.lat = latitude; patch.lon = longitude; }
       if (Object.keys(patch).length) update(patch);
       return {
