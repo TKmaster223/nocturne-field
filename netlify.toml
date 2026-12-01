@@ -1,0 +1,12 @@
+[build]
+  # The deployable site is the Vite + React app in client/ (npm, package-lock.json).
+  # server/ is a separate local Express utility the site does not use.
+  base = "client"
+  # Install from the lockfile as part of the build so it never depends on a
+  # pre-installed node_modules (vite is a devDependency).
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 / Rolldown require Node ^20.19 or >=22.12.
+  NODE_VERSION = "22"
